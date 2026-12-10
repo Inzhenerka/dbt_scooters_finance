@@ -37,11 +37,11 @@ chmod +x post_commands.sh
 
 ## Конвертация Excel-файла в CSV
 
-Это необязательный шаг, потому что `dbt-duckdb` умеет читать Excel-файлы напрямую благодаря расширению `spatial`.
+Это необязательный шаг, потому что `dbt-duckdb` умеет читать Excel-файлы напрямую благодаря расширению `excel`.
 Но для наглядности и удобства работы с данными проект использует CSV.
 
 DuckDB позволяет удобно конвертировать данные между поддерживаемыми форматами:
 
 ```bash
-duckdb -c "INSTALL spatial; LOAD spatial; COPY (FROM st_read('finance_data/costs.xlsx')) TO 'finance_data/costs.csv';"
+duckdb -c "INSTALL excel; LOAD excel; COPY (FROM read_xlsx('finance_data/costs.xlsx')) TO 'finance_data/costs.csv';"
 ```

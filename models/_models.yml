@@ -5,25 +5,29 @@ models:
     description: Monthly statistics of scooter trips
     data_tests:
       - unique_key:
-          columns: [ month ]
+          arguments:
+            columns: [ month ]
 
   - name: scooters_costs
     description: Monthly costs of scooter operations
     data_tests:
       - unique_key:
-          columns: [ month ]
+          arguments:
+            columns: [ month ]
 
   - name: organization_costs
     description: Monthly costs of company operations
     data_tests:
       - unique_key:
-          columns: [ month ]
+          arguments:
+            columns: [ month ]
 
   - name: costs_breakdown
     description: Detalization of monthly costs of company and scooter operations
     data_tests:
       - unique_key:
-          columns: [ month, title ]
+          arguments:
+            columns: [ month, title ]
     config:
       materialized: external
       location: output_data/costs_breakdown.csv
@@ -32,7 +36,8 @@ models:
     description: Final financial overview with costs, revenue and profit
     data_tests:
       - unique_key:
-          columns: [ month ]
+          arguments:
+            columns: [ month ]
     config:
       materialized: external
       location: output_data/profit.csv
